@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class PlyaerControlScript : MonoBehaviour
+public class PlayerControlScript : MonoBehaviour
 {
 	Animator _Animator;
 	Rigidbody2D rb;
@@ -203,6 +203,7 @@ public class PlyaerControlScript : MonoBehaviour
 
 	void OnEnable()
 	{
+		CGameManager.StartEvent += AutoMove;
 		CGameManager.EventEnd += AllowMove;
 	}
 	void OnDisable()
@@ -234,6 +235,8 @@ public class PlyaerControlScript : MonoBehaviour
 					if (GameData.Shield_stock > 0)
 					{
 						keyLocked = true;
+						GameData.Bomb_stock = 3;
+						GameData.Shield_stock -= 1;
 						StartCoroutine(Shild_break());
 					}
 					else

@@ -18,22 +18,26 @@ public class Csounds : MonoBehaviour
 
     public void Play_Destroy_Enemy()
     {
-///      if(SE !=null)
-///      {
-///        SE.PlayOneShot(SE_Destroy_Enemy);
-///      }
       if(SE !=null)
       {
-        SE.clip = SE_Destroy_Enemy;
-        SE.Play();
+        SE.PlayOneShot(SE_Destroy_Enemy);
       }
+///      if(SE !=null)
+///      {
+///        SE.clip = SE_Destroy_Enemy;
+///        SE.Play();
+///      }
     }
     public void Get_pointitem()
     {
+///      if(SE !=null)
+///      {
+///        SE.clip = SE_Get_pointitem;
+///        SE.Play();
+///      }
       if(SE !=null)
       {
-        SE.clip = SE_Get_pointitem;
-        SE.Play();
+        SE.PlayOneShot(SE_Get_pointitem);
       }
     }
 

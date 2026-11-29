@@ -222,32 +222,62 @@ public class SpawnManager : MonoBehaviour
 ///----------------- PhaseTime ----------------------
 		if (!puppetSpawn1_1 && phasetime_frame >= 180)
 		{
-			Instantiate(puppet_Prefab, new Vector3(-1, 7, 5), Quaternion.identity);
+			GameObject puppet = Instantiate(puppet_Prefab, new Vector3(1, 7, 5), Quaternion.identity);
+			Cpuppet controller = puppet.GetComponent<Cpuppet>();
+			if (controller != null)
+			{
+				controller.SetAnimationH(0f); 
+			}
 			puppetSpawn1_1 = true;
 		}
 		if (!puppetSpawn1_2 && phasetime_frame >= 228)
 		{
-			Instantiate(puppet_Prefab, new Vector3(1, 7, 5), Quaternion.identity);
+			GameObject puppet = Instantiate(puppet_Prefab, new Vector3(1, 7, 5), Quaternion.identity);
+			Cpuppet controller = puppet.GetComponent<Cpuppet>();
+			if (controller != null)
+			{
+				controller.SetAnimationH(1f); 
+			}
 			puppetSpawn1_2 = true;
 		}
 		if (!puppetSpawn1_3 && phasetime_frame >= 276)
 		{
-			Instantiate(puppet_Prefab, new Vector3(-1, 7, 5), Quaternion.identity);
+			GameObject puppet = Instantiate(puppet_Prefab, new Vector3(1, 7, 5), Quaternion.identity);
+			Cpuppet controller = puppet.GetComponent<Cpuppet>();
+			if (controller != null)
+			{
+				controller.SetAnimationH(0f);
+			}
 			puppetSpawn1_3 = true;
 		}
 		if (!puppetSpawn1_4 && phasetime_frame >= 324)
 		{
-			Instantiate(puppet_Prefab, new Vector3(1, 7, 5), Quaternion.identity);
+			GameObject puppet = Instantiate(puppet_Prefab, new Vector3(1, 7, 5), Quaternion.identity);
+			Cpuppet controller = puppet.GetComponent<Cpuppet>();
+			if (controller != null)
+			{
+				controller.SetAnimationH(1f); 
+			}
 			puppetSpawn1_4 = true;
 		}
 		if (!puppetSpawn1_5 && phasetime_frame >= 372)
 		{
-			Instantiate(puppet_Prefab, new Vector3(-1, 7, 5), Quaternion.identity);
+			GameObject puppet = Instantiate(puppet_Prefab, new Vector3(1, 7, 5), Quaternion.identity);
+			Cpuppet controller = puppet.GetComponent<Cpuppet>();
+			if (controller != null)
+			{
+				controller.SetAnimationH(0f); 
+			}
 			puppetSpawn1_5 = true;
 		}
 		if (!puppetSpawn1_6 && phasetime_frame >= 480)
 		{
-			Instantiate(puppet_Prefab, new Vector3(1, 7, 5), Quaternion.identity);
+			GameObject puppet = Instantiate(puppet_Prefab, new Vector3(1, 7, 5), Quaternion.identity);
+			Cpuppet controller = puppet.GetComponent<Cpuppet>();
+			if (controller != null)
+			{
+				controller.SetAnimationH(1f);
+			}
 			puppetSpawn1_6 = true;
 		}
 		if (!Phasespawn9 && phasetime_frame >= 540)
@@ -406,35 +436,64 @@ public class SpawnManager : MonoBehaviour
 
 		if (!puppetSpawn2_1 && phasetime_frame >= 1920)
 		{
-			Instantiate(puppet_Prefab, new Vector3(-1, 7, 5), Quaternion.identity);
+			GameObject puppet = Instantiate(puppet_Prefab, new Vector3(1, 7, 5), Quaternion.identity);
+			Cpuppet controller = puppet.GetComponent<Cpuppet>();
+			if (controller != null)
+			{
+				controller.SetAnimationH(1f); 
+			}
 			puppetSpawn2_1 = true;
 		}
 		if (!puppetSpawn2_2 && phasetime_frame >= 1970)
 		{
-			Instantiate(puppet_Prefab, new Vector3(1, 7, 5), Quaternion.identity);
+			GameObject puppet = Instantiate(puppet_Prefab, new Vector3(1, 7, 5), Quaternion.identity);
+			Cpuppet controller = puppet.GetComponent<Cpuppet>();
+			if (controller != null)
+			{
+				controller.SetAnimationH(0f); 
+			}
 			puppetSpawn2_2 = true;
 		}
 		if (!puppetSpawn2_3 && phasetime_frame >= 2020)
 		{
-			Instantiate(puppet_Prefab, new Vector3(-1, 7, 5), Quaternion.identity);
+			GameObject puppet = Instantiate(puppet_Prefab, new Vector3(1, 7, 5), Quaternion.identity);
+			Cpuppet controller = puppet.GetComponent<Cpuppet>();
+			if (controller != null)
+			{
+				controller.SetAnimationH(1f); 
+			}
 			puppetSpawn2_3 = true;
 		}
 		if (!puppetSpawn2_4 && phasetime_frame >= 2070)
 		{
-			Instantiate(puppet_Prefab, new Vector3(1, 7, 5), Quaternion.identity);
+			GameObject puppet = Instantiate(puppet_Prefab, new Vector3(1, 7, 5), Quaternion.identity);
+			Cpuppet controller = puppet.GetComponent<Cpuppet>();
+			if (controller != null)
+			{
+				controller.SetAnimationH(0f); 
+			}
 			puppetSpawn2_4 = true;
 		}
 		if (!puppetSpawn2_5 && phasetime_frame >= 2120)
 		{
-			Instantiate(puppet_Prefab, new Vector3(-1, 7, 5), Quaternion.identity);
+			GameObject puppet = Instantiate(puppet_Prefab, new Vector3(1, 7, 5), Quaternion.identity);
+			Cpuppet controller = puppet.GetComponent<Cpuppet>();
+			if (controller != null)
+			{
+				controller.SetAnimationH(1f); 
+			}
 			puppetSpawn2_5 = true;
 		}
 		if (!puppetSpawn2_6 && phasetime_frame >= 2170)
 		{
-			Instantiate(puppet_Prefab, new Vector3(1, 7, 5), Quaternion.identity);
+			GameObject puppet = Instantiate(puppet_Prefab, new Vector3(1, 7, 5), Quaternion.identity);
+			Cpuppet controller = puppet.GetComponent<Cpuppet>();
+			if (controller != null)
+			{
+				controller.SetAnimationH(0f); 
+			}
 			puppetSpawn2_6 = true;
 		}
-
 
 
 		if (!SuitSpawn1_1 && phasetime_frame >= 2520)

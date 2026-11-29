@@ -15,7 +15,7 @@ public class Cphone : MonoBehaviour
     [SerializeField] private GameObject Destroy_Enemy_Prefab;
 
     [Header("移動")]
-    private float speed = 0.05f;
+    private float Speed = 0.2f;
 
     private int Life = 600;
 	private const float BULLET_Z = 0f;
@@ -37,7 +37,7 @@ public class Cphone : MonoBehaviour
         // Road座標上で奥 → 手前へ移動
         // ========================================
 
-		roadObject.MoveDepth(RoadSpace2D.Autospeed);
+		roadObject.MoveDepth(RoadSpace2D.Autospeed+Speed);
 
 
         // ========================================
@@ -75,7 +75,7 @@ public class Cphone : MonoBehaviour
 
                 Vector3 shotPos = transform.position;
 
-                shotPos.y += 0.7f;
+                shotPos.y += 1.5f;
                 shotPos.z = BULLET_Z;
 
                 GameObject bullet =

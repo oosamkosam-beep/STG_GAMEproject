@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class Plyaer_2ControlScript : MonoBehaviour
+public class Player_2ControlScript : MonoBehaviour
 {
 	Animator _Animator;
 	Rigidbody2D rb;

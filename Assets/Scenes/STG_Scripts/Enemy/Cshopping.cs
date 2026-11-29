@@ -8,7 +8,7 @@ public class Cshopping : MonoBehaviour
   [SerializeField] GameObject pointitem_Prefab;
   [SerializeField] GameObject pointitem_homing_Prefab;
   [SerializeField] GameObject Destroy_Enemy_Prefab;
-	int Life = 6000;
+	int Life = 600;
 
 	const float BULLET_Z = 0f;
 	Animator animator;
@@ -329,7 +329,10 @@ public class Cshopping : MonoBehaviour
             if (homingShot != null) power = homingShot.ShotPower;
             if (lazerShot != null) power = lazerShot.ShotPower;
 
-            Life -= power;
+			if (randomMoveCount == specialMoveIndex)
+			{
+				Life -= power;
+			}
 
             if (Life <= 0) 
             {

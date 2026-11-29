@@ -103,7 +103,9 @@ public class CBoss2 : MonoBehaviour
 
 			CGameManager.Instance.ClearBullets();
 			yield return new WaitForSeconds(1f);
-			StartCoroutine(ShotNomal_1_Loop());
+			StartCoroutine(ShotNomal_2_Loop());
+			yield return new WaitForSeconds(2f);
+			StartCoroutine(ShoteyeNomal_2_Loop());
 		}
 
 		if(!Shield_2 && currentHP <= PhasechangeHP2) 
@@ -112,6 +114,11 @@ public class CBoss2 : MonoBehaviour
 			lpGauge.Hide();
 			spGauge.ResetspGage();
 			spGauge.Show();
+			float currentValue = animator.GetFloat("Appear");
+			if (currentValue >= 0)
+			{
+				animator.SetFloat("Appear", 0);
+			}
 
 			CGameManager.Instance.ClearBullets();
 			yield return new WaitForSeconds(1f);
@@ -126,7 +133,9 @@ public class CBoss2 : MonoBehaviour
 
 			CGameManager.Instance.ClearBullets();
 			yield return new WaitForSeconds(1f);
-			StartCoroutine(ShotNomal_1_Loop());
+			StartCoroutine(ShotNomal_3_Loop());
+			yield return new WaitForSeconds(2f);
+			StartCoroutine(ShoteyeNomal_3_Loop());
 		}
 
 		if(!Shield_3 && currentHP <= 0) 
@@ -135,6 +144,11 @@ public class CBoss2 : MonoBehaviour
 			lpGauge.Hide();
 			spGauge.ResetspGage();
 			spGauge.Show();
+			float currentValue = animator.GetFloat("Appear");
+			if (currentValue >= 0)
+			{
+				animator.SetFloat("Appear", 0);
+			}
 
 			CGameManager.Instance.ClearBullets();
 			yield return new WaitForSeconds(1f);
@@ -211,6 +225,7 @@ public class CBoss2 : MonoBehaviour
 
 
 
+	/// NOMAL1
 	void ShoteyeNomal_1()
 	{
 		var player = GameObject.FindGameObjectWithTag("Player");
@@ -291,6 +306,172 @@ public class CBoss2 : MonoBehaviour
 		animator.SetFloat("Appear", 0);
 		yield break;
 	}
+
+	/// NOMAL2
+	void ShoteyeNomal_2()
+	{
+		var player = GameObject.FindGameObjectWithTag("Player");
+		if (player == null) return;
+
+		Vector3 playerPos = player.transform.position;
+
+		float baseAngle = Mathf.Atan2(
+				playerPos.y - transform.position.y,
+				playerPos.x - transform.position.x
+				);
+
+		float[] angleOffsets =
+		{
+			0f * Mathf.Deg2Rad,
+			20f * Mathf.Deg2Rad,
+			-20f * Mathf.Deg2Rad
+		};
+
+		foreach (float offset in angleOffsets)
+		{
+			Vector3 shotPos = transform.position;
+			shotPos.y += 4.0f;
+			shotPos.z = BULLET_Z;
+
+			float angle = baseAngle + offset;
+
+			GameObject bullet = Instantiate(
+					bullet2_Prefab,
+					shotPos,
+					Quaternion.identity
+					);
+			bullet.transform.localScale = new Vector3(0.8f, 0.8f, 0.8f);
+			bullet.GetComponent<CBullet>().SetParam(6.0f, angle);
+		}
+	}
+	IEnumerator  ShoteyeNomal_2_Loop()
+	{
+		while (true)
+		{
+			if (!Shield_2)
+			{
+				for (int i = 0; i < 5; i++)
+				{
+					ShoteyeNomal_2();
+					for (int f = 0; f < 15; f++) yield return null;
+				}
+			}
+			yield return new WaitForSeconds(3.0f);
+		}
+	}
+
+	IEnumerator  ShotNomal_2_Loop()
+	{
+		while (true)
+		{
+			if (!Shield_2)
+			{
+				StartCoroutine(ShotNomal_2());
+			}
+			yield return new WaitForSeconds(4.0f);
+		}
+	}
+	IEnumerator  ShotNomal_2()
+	{
+		animator.SetFloat("Appear", 1);
+		yield return new WaitForSeconds(0.5f);
+		if (!Shield_2)
+		{
+			StartCoroutine(Nomal_handBullet_A());
+		}
+		yield return new WaitForSeconds(0.5f);
+		if (!Shield_2)
+		{
+			StartCoroutine(Nomal_handBullet_B());
+		}
+		yield return new WaitForSeconds(2.0f);
+		animator.SetFloat("Appear", 0);
+		yield break;
+	}
+
+	/// SHIELD3
+	void ShoteyeNomal_3()
+	{
+		var player = GameObject.FindGameObjectWithTag("Player");
+		if (player == null) return;
+
+		Vector3 playerPos = player.transform.position;
+
+		float baseAngle = Mathf.Atan2(
+				playerPos.y - transform.position.y,
+				playerPos.x - transform.position.x
+				);
+
+		float[] angleOffsets =
+		{
+			0f * Mathf.Deg2Rad,
+			20f * Mathf.Deg2Rad,
+			-20f * Mathf.Deg2Rad
+		};
+
+		foreach (float offset in angleOffsets)
+		{
+			Vector3 shotPos = transform.position;
+			shotPos.y += 4.0f;
+			shotPos.z = BULLET_Z;
+
+			float angle = baseAngle + offset;
+
+			GameObject bullet = Instantiate(
+					bullet2_Prefab,
+					shotPos,
+					Quaternion.identity
+					);
+			bullet.transform.localScale = new Vector3(0.8f, 0.8f, 0.8f);
+			bullet.GetComponent<CBullet>().SetParam(6.0f, angle);
+		}
+	}
+	IEnumerator  ShoteyeNomal_3_Loop()
+	{
+		while (true)
+		{
+			if (!Shield_3)
+			{
+				for (int i = 0; i < 5; i++)
+				{
+					ShoteyeNomal_3();
+					for (int f = 0; f < 15; f++) yield return null;
+				}
+			}
+			yield return new WaitForSeconds(3.0f);
+		}
+	}
+
+	IEnumerator  ShotNomal_3_Loop()
+	{
+		while (true)
+		{
+			if (!Shield_3)
+			{
+				StartCoroutine(ShotNomal_3());
+			}
+			yield return new WaitForSeconds(4.0f);
+		}
+	}
+	IEnumerator  ShotNomal_3()
+	{
+		animator.SetFloat("Appear", 1);
+		yield return new WaitForSeconds(0.5f);
+		if (!Shield_3)
+		{
+			StartCoroutine(Nomal_handBullet_A());
+		}
+		yield return new WaitForSeconds(0.5f);
+		if (!Shield_3)
+		{
+			StartCoroutine(Nomal_handBullet_B());
+		}
+		yield return new WaitForSeconds(2.0f);
+		animator.SetFloat("Appear", 0);
+		yield break;
+	}
+
+
 	IEnumerator Nomal_handBullet_A()
 	{
 		for (int burst = 0; burst < 2; burst++)
@@ -336,6 +517,7 @@ public class CBoss2 : MonoBehaviour
 		}
 	}
 
+	/// SHIELD1
 	IEnumerator  Shotstrap()
 	{
 		Vector3 shotPos = transform.position;
@@ -346,6 +528,7 @@ public class CBoss2 : MonoBehaviour
 		yield break;
 	}
 
+	/// SHIELD2 
 	IEnumerator  Shotcurtain()
 	{
 		Vector3 shotPos = transform.position;
@@ -357,6 +540,7 @@ public class CBoss2 : MonoBehaviour
 	}
 
 
+	/// SHIELD3
 	IEnumerator  ShotPsychedelic_Phase1()
 	{
 		for (int i = 0; i < 2; i++)
@@ -558,6 +742,7 @@ public class CBoss2 : MonoBehaviour
 	}
 
 
+	/// SHIELD4
 	IEnumerator ConvergeBullet()
 	{
 		StartCoroutine(Shot_ConvergeBullet());
