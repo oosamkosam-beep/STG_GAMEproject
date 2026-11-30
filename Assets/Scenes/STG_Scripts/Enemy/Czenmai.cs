@@ -22,10 +22,10 @@ public class Czenmai : MonoBehaviour
 
 	private float moveSpeed = 1f;
 
-    void Awake()
-    {
-        roadObject = GetComponent<RoadObject2D>();
-    }
+	void Awake()
+	{
+		roadObject = GetComponent<RoadObject2D>();
+	}
 
 	void Start()
 	{
@@ -61,80 +61,80 @@ public class Czenmai : MonoBehaviour
 
 		if (CUtility.IsOut(transform.position))
 		{
-		Destroy(gameObject);
+			Destroy(gameObject);
 		}
 	}
 
-		void Shoot2Way()
+	void Shoot2Way()
+	{
+		var player = GameObject.FindGameObjectWithTag("Player");
+		if (player == null) return;
+
+		Vector3 playerPos = player.transform.position;
+
+		float baseAngle = Mathf.Atan2(
+				playerPos.y - transform.position.y,
+				playerPos.x - transform.position.x
+				);
+
+		float[] angleOffsets =
 		{
-			var player = GameObject.FindGameObjectWithTag("Player");
-			if (player == null) return;
-
-			Vector3 playerPos = player.transform.position;
-
-			float baseAngle = Mathf.Atan2(
-					playerPos.y - transform.position.y,
-					playerPos.x - transform.position.x
-					);
-
-			float[] angleOffsets =
-			{
-				20f * Mathf.Deg2Rad,
-				-20f * Mathf.Deg2Rad,
-			};
-			foreach (float offset in angleOffsets)
-			{
-				Vector3 shotPos = transform.position;
+			20f * Mathf.Deg2Rad,
+			-20f * Mathf.Deg2Rad,
+		};
+		foreach (float offset in angleOffsets)
+		{
+			Vector3 shotPos = transform.position;
 			shotPos.y += 1.0f;
 			shotPos.z = BULLET_Z;
-				float angle = baseAngle + offset;
+			float angle = baseAngle + offset;
 
-				GameObject bullet = Instantiate(
-						bulletPrefab_2,
-						shotPos,
-						Quaternion.identity
-						);
+			GameObject bullet = Instantiate(
+					bulletPrefab_2,
+					shotPos,
+					Quaternion.identity
+					);
 
-		bullet.GetComponent<CBullet>().SetParam(8.0f, angle);
-			}
-	}
-		IEnumerator Shot2wayBullet()
-		{
-		yield return new WaitForSeconds(2.0f);
-			for (int burst = 0; burst < 9; burst++)
-			{
-				for (int i = 0; i < 1; i++)
-				{
-					Shoot2Way();
-					for (int f = 0; f < 30; f++) yield return null;
-				}
-				for (int f = 0; f < 60; f++) yield return null;
-			}
+			bullet.GetComponent<CBullet>().SetParam(8.0f, angle);
 		}
+	}
+	IEnumerator Shot2wayBullet()
+	{
+		yield return new WaitForSeconds(2.0f);
+		for (int burst = 0; burst < 9; burst++)
+		{
+			for (int i = 0; i < 1; i++)
+			{
+				Shoot2Way();
+				for (int f = 0; f < 30; f++) yield return null;
+			}
+			for (int f = 0; f < 60; f++) yield return null;
+		}
+	}
 	IEnumerator ShotBullets()
 	{
 		yield return new WaitForSeconds(2.0f);
 		for (int burst = 0; burst < 9; burst++)
 		{
-		for (int i = 0; i < 1; i++)
-		{
-			Vector3 shotPos = transform.position;
-			shotPos.y += 1.0f;
-			shotPos.z = BULLET_Z;
+			for (int i = 0; i < 1; i++)
+			{
+				Vector3 shotPos = transform.position;
+				shotPos.y += 1.0f;
+				shotPos.z = BULLET_Z;
 
-			GameObject bullet = Instantiate(bulletPrefab, shotPos, Quaternion.identity);
+				GameObject bullet = Instantiate(bulletPrefab, shotPos, Quaternion.identity);
 
-			Vector3 playerPos = GameObject.FindGameObjectWithTag("Player").transform.position;
-			float angle = Mathf.Atan2(
-				playerPos.y - transform.position.y,
-				playerPos.x - transform.position.x
-				);
+				Vector3 playerPos = GameObject.FindGameObjectWithTag("Player").transform.position;
+				float angle = Mathf.Atan2(
+						playerPos.y - transform.position.y,
+						playerPos.x - transform.position.x
+						);
 
-			bullet.GetComponent<CBullet>().SetParam(8.0f, angle);
+				bullet.GetComponent<CBullet>().SetParam(8.0f, angle);
 
-			for (int f = 0; f < 30; f++) yield return null;
-		}
-		for (int f = 0; f < 60; f++) yield return null;
+				for (int f = 0; f < 30; f++) yield return null;
+			}
+			for (int f = 0; f < 60; f++) yield return null;
 		}
 	}
 	private void OnTriggerEnter2D(Collider2D collision)
@@ -164,25 +164,25 @@ public class Czenmai : MonoBehaviour
 
 				float[] angleOffsets =
 				{
-				180f * Mathf.Deg2Rad
+					180f * Mathf.Deg2Rad
 				};
 				foreach (float offset in angleOffsets)
 				{
-				float angle = baseAngle + offset;
-				GameObject pointitem = Instantiate(pointitem_Prefab, transform.position, Quaternion.identity);
-				pointitem.GetComponent<Cpointitem>().SetParam(angle);
+					float angle = baseAngle + offset;
+					GameObject pointitem = Instantiate(pointitem_Prefab, transform.position, Quaternion.identity);
+					pointitem.GetComponent<Cpointitem>().SetParam(angle);
 				}
 
 				float[] angleOffsets_homing =
 				{
-				10f * Mathf.Deg2Rad,
-				-120f * Mathf.Deg2Rad
+					10f * Mathf.Deg2Rad,
+					-120f * Mathf.Deg2Rad
 				};
 				foreach (float offset in angleOffsets_homing)
 				{
-				float angle = baseAngle + offset;
-				GameObject pointitem_homing = Instantiate(pointitem_homing_Prefab, transform.position, Quaternion.identity);
-				pointitem_homing.GetComponent<Cpointitem_homing>().SetParam(angle);
+					float angle = baseAngle + offset;
+					GameObject pointitem_homing = Instantiate(pointitem_homing_Prefab, transform.position, Quaternion.identity);
+					pointitem_homing.GetComponent<Cpointitem_homing>().SetParam(angle);
 				}
 			}
 			Destroy(collision.gameObject);

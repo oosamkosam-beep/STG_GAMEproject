@@ -3,25 +3,25 @@ using System.Collections;
 
 public class CSuit : MonoBehaviour
 {
-    private RoadObject2D roadObject;
+	private RoadObject2D roadObject;
 	[SerializeField] GameObject bulletPrefab;
-	[SerializeField] GameObject hitodama_Prefab;
+	[SerializeField] GameObject pointitem_Prefab;
 	[SerializeField] GameObject Destroy_Enemy_Prefab;
 	int Life = 150;
 	const float BULLET_Z = 0f;
 
 	private float Speed = 0.5f; 
 
-    private void Awake()
-    {
-        roadObject = GetComponent<RoadObject2D>();
-    }
+	private void Awake()
+	{
+		roadObject = GetComponent<RoadObject2D>();
+	}
 
-    private void Start()
-    {
-        // 弾発射
-        StartCoroutine(ShotBullets());
-    }
+	private void Start()
+	{
+		// 弾発射
+		StartCoroutine(ShotBullets());
+	}
 
 	private void Update()
 	{
@@ -37,7 +37,7 @@ public class CSuit : MonoBehaviour
 	// ★★★ 弾幕の種類★★★
 	IEnumerator ShotBullets()
 	{
-        yield return new WaitForSeconds(0.3f);
+		yield return new WaitForSeconds(0.3f);
 
 		for (int burst = 0; burst < 2; burst++)
 		{
@@ -78,12 +78,22 @@ public class CSuit : MonoBehaviour
 			Life -= power;
 			if (Life <= 0) 
 			{
-			Destroy(gameObject);
-			GameData.score += 100;
-			GameData.stage2_total_score += 100;
-			GameData.stage2_destroy_score += 100;
-			Instantiate(Destroy_Enemy_Prefab, transform.position, Quaternion.identity);
-			Instantiate(hitodama_Prefab, transform.position, Quaternion.identity);
+				Destroy(gameObject);
+				GameData.score += 100;
+				GameData.stage2_total_score += 100;
+				GameData.stage2_destroy_score += 100;
+				Instantiate(Destroy_Enemy_Prefab, transform.position, Quaternion.identity);
+				float baseAngle = -90f * Mathf.Deg2Rad; // 真下
+				float[] angleOffsets =
+				{
+					180f * Mathf.Deg2Rad
+				};
+				foreach (float offset in angleOffsets)
+				{
+					float angle = baseAngle + offset;
+					GameObject pointitem = Instantiate(pointitem_Prefab, transform.position, Quaternion.identity);
+					pointitem.GetComponent<Cpointitem>().SetParam(angle);
+				}
 			}
 			Destroy(collision.gameObject);
 			GameData.score += 10;

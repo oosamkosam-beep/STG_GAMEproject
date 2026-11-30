@@ -4,7 +4,7 @@ using System.Collections;
 public class Cpuppet : MonoBehaviour
 {
 	[SerializeField] GameObject bulletPrefab;
-	[SerializeField] GameObject hitodama_Prefab;
+	[SerializeField] GameObject pointitem_Prefab;
 	[SerializeField] GameObject Destroy_Enemy_Prefab;
 	int Life = 200;
 	const float BULLET_Z = 0f;
@@ -83,7 +83,17 @@ public class Cpuppet : MonoBehaviour
 				GameData.stage2_total_score += 100;
 				GameData.stage2_destroy_score += 100;
 				Instantiate(Destroy_Enemy_Prefab, transform.position, Quaternion.identity);
-				Instantiate(hitodama_Prefab, transform.position, Quaternion.identity);
+				float baseAngle = -90f * Mathf.Deg2Rad; // 真下
+				float[] angleOffsets =
+				{
+					180f * Mathf.Deg2Rad
+				};
+				foreach (float offset in angleOffsets)
+				{
+					float angle = baseAngle + offset;
+					GameObject pointitem = Instantiate(pointitem_Prefab, transform.position, Quaternion.identity);
+					pointitem.GetComponent<Cpointitem>().SetParam(angle);
+				}
 			}
 			Destroy(collision.gameObject);
 			GameData.score += 10;
