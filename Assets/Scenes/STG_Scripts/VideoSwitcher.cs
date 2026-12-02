@@ -27,10 +27,15 @@ public class VideoSwitcher : MonoBehaviour
 
     void SwitchToPhaseVideo()
     {
-        Stage2_Way1_Video_mask.SetActive(false);
         Stage2_Way1_Video.SetActive(false);
         Stage2_Way2_Video.SetActive(true);
     }
+
+	public void End_Way1_Video_mask()
+	{
+        Stage2_Way1_Video_mask.SetActive(false);
+	}
+
     public void SwitchLoop_Video()
     {
         Stage2_Loop_Video.SetActive(true);

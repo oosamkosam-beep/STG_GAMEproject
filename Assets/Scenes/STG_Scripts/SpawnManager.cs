@@ -8,7 +8,7 @@ public class SpawnManager : MonoBehaviour
 
 	public GameObject phone_Prefab;
 	public GameObject shopping_Prefab;
-	public GameObject barcord_Prefab;
+	public GameObject barcode_Prefab;
 	public GameObject Monkey_Prefab;
 	public GameObject Suit_Prefab;
 	public GameObject zenmai_Prefab;
@@ -24,8 +24,10 @@ public class SpawnManager : MonoBehaviour
     bool LoopTrigger = false;
 
 	bool spawn3, spawn7, spawn12, spawn13;
-	bool spawn19_5;
-	bool spawn21_5, spawn28, spawn29, spawn34_5;
+	bool spawn21, spawn22, spawn23, spawn24;
+	bool spawn28;
+	bool spawn29_5, spawn30_5, spawn31_5, spawn32_5, spawn33_5;
+	bool spawn34_5, spawn43;
 	bool spawn46, spawn59, spawn80;
 	bool spawn96, spawn98;
     bool spawn_wall;
@@ -113,19 +115,61 @@ public class SpawnManager : MonoBehaviour
 			}
 			spawn13 = true;
 		}
-		if (!spawn19_5 && gametime_frame >= 1170)
+		if (!spawn21 && gametime_frame >= 1260)
 		{
-			Debug.Log("Instantiate_barcord");
-			Instantiate(barcord_Prefab, new Vector3(2.6f, 6.2f, 8), Quaternion.identity);
-			Instantiate(barcord_Prefab, new Vector3(3.6f, 6.2f, 8), Quaternion.identity);
-			spawn19_5 = true;
+			Debug.Log("1");
+			GameObject barcode = Instantiate(barcode_Prefab, new Vector3(1, 7, 5), Quaternion.identity);
+			Cbarcode controller = barcode.GetComponent<Cbarcode>();
+			if (controller != null)
+			{
+				controller.SetAnimationH(1f); 
+			}
+
+			Debug.Log("2");
+			GameObject barcode_2 = Instantiate(barcode_Prefab, new Vector3(1, 7, 5), Quaternion.identity);
+			Cbarcode controller_2 = barcode_2.GetComponent<Cbarcode>();
+			if (controller != null)
+			{
+				controller_2.SetAnimationH(2f); 
+			}
+			spawn21 = true;
 		}
-		if (!spawn21_5 && gametime_frame >= 1290)
+		if (!spawn22 && gametime_frame >= 1320)
 		{
+			Debug.Log("3");
 			GameObject enemyObj = Instantiate(phone_Prefab);
 			RoadObject2D enemy = enemyObj.GetComponent<RoadObject2D>();
 			enemy.SetRoadPosition(-0.2f, 5f);
-			spawn21_5 = true;
+
+			GameObject barcode = Instantiate(barcode_Prefab, new Vector3(1, 7, 5), Quaternion.identity);
+			Cbarcode controller = barcode.GetComponent<Cbarcode>();
+			if (controller != null)
+			{
+				controller.SetAnimationH(3f); 
+			}
+			spawn22 = true;
+		}
+		if (!spawn23 && gametime_frame >= 1380)
+		{
+			Debug.Log("4");
+			GameObject barcode = Instantiate(barcode_Prefab, new Vector3(1, 7, 5), Quaternion.identity);
+			Cbarcode controller = barcode.GetComponent<Cbarcode>();
+			if (controller != null)
+			{
+				controller.SetAnimationH(4f); 
+			}
+			spawn23 = true;
+		}
+		if (!spawn24 && gametime_frame >= 1440)
+		{
+			Debug.Log("5");
+			GameObject barcode = Instantiate(barcode_Prefab, new Vector3(1, 7, 5), Quaternion.identity);
+			Cbarcode controller = barcode.GetComponent<Cbarcode>();
+			if (controller != null)
+			{
+				controller.SetAnimationH(5f); 
+			}
+			spawn24 = true;
 		}
 
 		if (!spawn28 && gametime_frame >= 1680)
@@ -144,12 +188,67 @@ public class SpawnManager : MonoBehaviour
 			}
 			spawn28 = true;
 		}
-		if (!spawn29 && gametime_frame >= 1740)
+		if (!spawn29_5 && gametime_frame >= 1770)
 		{
-			Instantiate(barcord_Prefab, new Vector3(2.6f, 6.2f, 8), Quaternion.identity);
-			Instantiate(barcord_Prefab, new Vector3(3.6f, 6.2f, 8), Quaternion.identity);
-			spawn29 = true;
+			Debug.Log("1");
+			GameObject barcode = Instantiate(barcode_Prefab, new Vector3(1, 7, 5), Quaternion.identity);
+			Cbarcode controller = barcode.GetComponent<Cbarcode>();
+			if (controller != null)
+			{
+				controller.SetAnimationB(true);
+				controller.SetAnimationH(1f); 
+			}
+			spawn29_5 = true;
 		}
+		if (!spawn30_5 && gametime_frame >= 1830)
+		{
+			Debug.Log("2");
+			GameObject barcode = Instantiate(barcode_Prefab, new Vector3(1, 7, 5), Quaternion.identity);
+			Cbarcode controller = barcode.GetComponent<Cbarcode>();
+			if (controller != null)
+			{
+				controller.SetAnimationB(true);
+				controller.SetAnimationH(2f); 
+			}
+			spawn30_5 = true;
+		}
+		if (!spawn31_5 && gametime_frame >= 1890)
+		{
+			Debug.Log("3");
+			GameObject barcode = Instantiate(barcode_Prefab, new Vector3(1, 7, 5), Quaternion.identity);
+			Cbarcode controller = barcode.GetComponent<Cbarcode>();
+			if (controller != null)
+			{
+				controller.SetAnimationB(true);
+				controller.SetAnimationH(3f); 
+			}
+			spawn31_5 = true;
+		}
+		if (!spawn32_5 && gametime_frame >= 1950)
+		{
+			Debug.Log("4");
+			GameObject barcode = Instantiate(barcode_Prefab, new Vector3(1, 7, 5), Quaternion.identity);
+			Cbarcode controller = barcode.GetComponent<Cbarcode>();
+			if (controller != null)
+			{
+				controller.SetAnimationB(true);
+				controller.SetAnimationH(4f); 
+			}
+			spawn32_5 = true;
+		}
+		if (!spawn33_5 && gametime_frame >= 2010)
+		{
+			Debug.Log("5");
+			GameObject barcode = Instantiate(barcode_Prefab, new Vector3(1, 7, 5), Quaternion.identity);
+			Cbarcode controller = barcode.GetComponent<Cbarcode>();
+			if (controller != null)
+			{
+				controller.SetAnimationB(true);
+				controller.SetAnimationH(5f); 
+			}
+			spawn33_5 = true;
+		}
+
 		if (!spawn34_5 && gametime_frame >= 2070)
 		{
 			Vector2[] positions =
@@ -165,6 +264,15 @@ public class SpawnManager : MonoBehaviour
 			}
 			spawn34_5 = true;
 		}
+
+		if (!spawn43 && gametime_frame >= 2580)
+		{
+			Debug.Log("Hide_mask_Video");
+			VideoSwitcher.Instance.End_Way1_Video_mask();
+			spawn43 = true;
+		}
+
+
 		if (!spawn46 && gametime_frame >= 2460)
 		{
 			Instantiate(shopping_Prefab, new Vector3(0, 7, 5), Quaternion.identity);
