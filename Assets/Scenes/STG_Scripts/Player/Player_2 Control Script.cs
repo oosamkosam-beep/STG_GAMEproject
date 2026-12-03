@@ -16,7 +16,7 @@ public class Player_2ControlScript : MonoBehaviour
 	[SerializeField] GameObject Shield_break_Prefab;
 	[SerializeField] GameObject Redperticle;
 	[SerializeField] GameObject Darkframe;
-	[SerializeField] GameObject Mask_Video;
+// 	[SerializeField] GameObject Mask_Video;
 
 	public GameObject[] ShotObjs; 
 	public CHItBox hitbox;
@@ -193,12 +193,12 @@ public class Player_2ControlScript : MonoBehaviour
 	{
 		Redperticle.GetComponent<SpriteRenderer>().color = new Color(0f, 0, 0, 0.8f);
 		Darkframe.GetComponent<Image>().color = new Color(1, 1, 1, 0);
-		Mask_Video.transform.localScale = new Vector3(0, 0, 0);
+//		Mask_Video.transform.localScale = new Vector3(0, 0, 0);
 		CGameManager.Instance.PauseGame();
 		yield return new WaitForSecondsRealtime(0.7f);
 		Redperticle.GetComponent<SpriteRenderer>().color = new Color(0, 0, 0, 0);
 		Darkframe.GetComponent<Image>().color = new Color(1, 1, 1, 1);
-		Mask_Video.transform.localScale = new Vector3(1, 1, 1);
+//		Mask_Video.transform.localScale = new Vector3(1, 1, 1);
 		Instantiate(Bomb_Prefab, transform.position, Quaternion.identity);
 		CGameManager.Instance.ResumeGame();
 
@@ -283,7 +283,7 @@ public class Player_2ControlScript : MonoBehaviour
 
 		Redperticle.GetComponent<SpriteRenderer>().color = new Color(0.7f, 0, 0, 1f);
 		Darkframe.GetComponent<Image>().color = new Color(1, 1, 1, 0);
-		Mask_Video.transform.localScale = new Vector3(0, 0, 0);
+//		Mask_Video.transform.localScale = new Vector3(0, 0, 0);
 		CGameManager.Instance.PauseGame();
 	}
 }    

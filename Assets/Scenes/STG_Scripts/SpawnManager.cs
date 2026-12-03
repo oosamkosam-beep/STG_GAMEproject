@@ -324,8 +324,8 @@ public class SpawnManager : MonoBehaviour
         if (!LoopTrigger && gametime_frame >= 8589)
         {
             LoopTrigger = true;
-            Debug.Log("loopflag");
-            VideoSwitcher.Instance.SwitchLoop_Video();
+///            Debug.Log("loopflag");
+///            VideoSwitcher.Instance.SwitchLoop_Video();
         }
 ///----------------- PhaseTime ----------------------
 		if (!puppetSpawn1_1 && phasetime_frame >= 180)
